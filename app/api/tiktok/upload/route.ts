@@ -75,7 +75,7 @@ async function uploadChunkWithRetry(
           "Content-Range": `bytes ${start}-${end}/${videoSize}`,
           "Content-Length": chunkLength.toString(),
         },
-        body: chunk,
+        body: chunk as BodyInit,
       });
 
       if (!uploadResponse.ok) {
